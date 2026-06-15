@@ -12,7 +12,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -29,7 +34,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             JetpackComposeCrashCourseTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    MyButton()
+                    MyTextFiled()
+//                    MyButton()
 //                    Greeting(
 //                        name = "Mwakanemela Kayange",
 //                        modifier = Modifier.padding(innerPadding)
@@ -44,13 +50,28 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+
+@Composable
+fun MyTextFiled(){
+    var text by remember { mutableStateOf("") }
+
+    TextField(
+        value = text,
+        onValueChange = {newText -> text = newText},
+        label = { Text("Enter Username")  },
+        placeholder = { Text("Write name") }
+    )
+
+}
 //button composable
 @Composable
 fun MyButton() {
     Button(onClick  = {
         println("My name is Mwakanemela Kayange")
     },
-        modifier = Modifier.padding(20.dp).fillMaxWidth()
+        modifier = Modifier
+            .padding(20.dp)
+            .fillMaxWidth()
     ){
         Text(text = "Click Me!")
     }
@@ -61,7 +82,9 @@ fun DisplayImage() {
     Image(
         painterResource(R.drawable.mwaka),
         contentDescription = "Mwakanemela Kayange's Image",
-        modifier = Modifier.size((200.dp)).padding(20.dp)
+        modifier = Modifier
+            .size((200.dp))
+            .padding(20.dp)
     )
 }
 
