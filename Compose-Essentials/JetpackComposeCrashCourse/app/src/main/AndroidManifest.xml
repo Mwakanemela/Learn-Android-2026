@@ -12,6 +12,17 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.JetpackComposeCrashCourse">
         <activity
+            android:name=".mastercoding.travelapp.MainActivity"
+            android:exported="true"
+            android:label="@string/title_activity_main"
+            android:theme="@style/Theme.JetpackComposeCrashCourse">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
             android:name=".mastercoding.MainActivity"
             android:exported="true"
             android:label="@string/title_activity_main"
