@@ -6,8 +6,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,12 +29,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             JetpackComposeCrashCourseTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    MyButton()
 //                    Greeting(
 //                        name = "Mwakanemela Kayange",
 //                        modifier = Modifier.padding(innerPadding)
 //                    )
-                    
-                    displayImage()
+
+//                    DisplayImage()
 
 
                 }
@@ -41,9 +44,20 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+//button composable
+@Composable
+fun MyButton() {
+    Button(onClick  = {
+        println("My name is Mwakanemela Kayange")
+    },
+        modifier = Modifier.padding(20.dp).fillMaxWidth()
+    ){
+        Text(text = "Click Me!")
+    }
+}
 //Image Composable
 @Composable
-fun displayImage() {
+fun DisplayImage() {
     Image(
         painterResource(R.drawable.mwaka),
         contentDescription = "Mwakanemela Kayange's Image",
